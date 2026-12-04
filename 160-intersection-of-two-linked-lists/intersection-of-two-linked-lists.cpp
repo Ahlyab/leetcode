@@ -9,19 +9,13 @@
 class Solution {
 public:
     ListNode *getIntersectionNode(ListNode *headA, ListNode *headB) {
-        ListNode *temp1 = headA;
-        
-
-        while(temp1) {
-            ListNode *temp2 = headB;
-            while(temp2) {
-                if(temp1 == temp2) {
-                    return temp1;
-                }
-                temp2 = temp2->next;
-            }
-            temp1 = temp1->next;
+        unordered_map<ListNode*,int>mpp;
+        for (auto p = headA ; p!=NULL ; p = p->next){
+            mpp[p]=p->val;
         }
-        return nullptr;
+        for (auto p = headB ; p!=NULL ; p = p->next){
+            if (mpp.find(p)!=mpp.end()) return p;
+        }
+        return NULL;
     }
 };
