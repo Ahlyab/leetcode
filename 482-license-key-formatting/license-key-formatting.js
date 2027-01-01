@@ -7,7 +7,6 @@ var licenseKeyFormatting = function(s, k) {
     let value = s.split('-').join("").toUpperCase();
     let startNum = value.length%k;
 
-
     let start = 0;
     let result = [];
     result.push(value.slice(start, startNum))
